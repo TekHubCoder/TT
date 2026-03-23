@@ -20,6 +20,11 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "stylePreprocessorOptions": {
+            "includePaths": [
+              "src/scss"
+            ]
+          },
             "assets": [
               {
                 "glob": "**/*",
@@ -87,5 +92,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "f6c58453-ec3d-4265-8339-7145fc9acee5"
   }
 }

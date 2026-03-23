@@ -1,1 +1,61 @@
 <!-- Todo Code -->
+
+ <div class="container">
+
+  <!-- FILTER -->
+  <div class="filter-bar">
+    <label>Creation Date</label>
+
+  
+    <input type="date" [(ngModel)]="fromDate">
+    <span>-</span>
+    <input type="date" [(ngModel)]="toDate">
+
+    <button class="button" (click)="applyFilter()">APPLY</button>
+    <button class="reset" (click)="resetFilter()">RESET</button>
+  </div>
+
+  <!-- TABLE -->
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Name</th>
+        <th>Creation Date</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of items">
+        <td>
+          <input type="checkbox" [(ngModel)]="item.selected">
+        </td>
+
+        <td>
+          <span [class.strike]="item.struck">{{ item.name }}</span>
+          <button class="edit" (click)="editItem(item)">✏️</button>
+        </td>
+
+        <td>{{ item.date }}</td>
+
+        <td>
+          <button class="delete" (click)="deleteItem(item.id)">🗑</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SIDE PANEL -->
+<div class="side-panel" *ngIf="selectedItem">
+  <div class="panel-header">
+    <button class="save" (click)="save()">SAVE</button>
+    <button class="close" (click)="closePanel()">CLOSE</button>
+  </div>
+
+ <div class="panel-body">
+    <label>Description</label>
+    <textarea [(ngModel)]="selectedItem.name"></textarea>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+// // Optionally, use the SCSS directly in the component
+// @use '../scss/include/root' as r;
+// @use '../scss/include/buttons' as btn;
+// @use '../scss/include/reset' as res;
+
+// h1 {
+//   color: res.$primary-color;
+//   margin-bottom: 20px;
+// }
+
+// .button {
+//   @extend btn.button; // Use button styles from buttons.scss
+// }
